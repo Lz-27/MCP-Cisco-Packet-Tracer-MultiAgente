@@ -19,6 +19,13 @@ def test_codes_are_unique_and_use_their_own_name_as_value() -> None:
 def test_codes_required_by_the_contract_exist() -> None:
     required = {
         "REVISION_CONFLICT",
+        "WORKSPACE_NOT_FOUND",
+        "WORKSPACE_EXISTS",
+        "PLAN_NOT_FOUND",
+        "PLAN_STALE",
+        "PLAN_CONFLICT",
+        "APPLY_IN_PROGRESS",
+        "MODEL_NOT_FOUND",
         "IP_DUPLICATE",
         "SUBNET_OVERLAP",
         "NETWORK_OR_BROADCAST_ADDRESS",

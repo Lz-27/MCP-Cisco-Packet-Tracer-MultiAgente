@@ -18,6 +18,7 @@ class ErrorCode(StrEnum):
     # Entrada y modelo
     INVALID_INPUT = "INVALID_INPUT"
     INVALID_IR = "INVALID_IR"
+    MODEL_NOT_FOUND = "MODEL_NOT_FOUND"
 
     # Validación de topología
     IP_DUPLICATE = "IP_DUPLICATE"
@@ -45,9 +46,12 @@ class ErrorCode(StrEnum):
 
     # Estado, planes y aprobación
     WORKSPACE_NOT_FOUND = "WORKSPACE_NOT_FOUND"
+    WORKSPACE_EXISTS = "WORKSPACE_EXISTS"
     REVISION_CONFLICT = "REVISION_CONFLICT"
     PLAN_NOT_FOUND = "PLAN_NOT_FOUND"
     PLAN_STALE = "PLAN_STALE"
+    PLAN_CONFLICT = "PLAN_CONFLICT"
+    APPLY_IN_PROGRESS = "APPLY_IN_PROGRESS"
     APPROVAL_REQUIRED = "APPROVAL_REQUIRED"
 
     # Ejecución y driver
