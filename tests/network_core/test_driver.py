@@ -316,8 +316,36 @@ def test_observed_state_fingerprint_detects_drift() -> None:
             )
         }
     )
+    changed_gateway = state.model_copy(
+        update={
+            "devices": (
+                state.devices[0],
+                ObservedDevice(
+                    name="PC1",
+                    model="PC-PT",
+                    ports=(
+                        ObservedPort(
+                            name="FastEthernet0",
+                            ipv4="192.168.10.20/24",
+                            admin_up=True,
+                            gateway="192.168.10.1",
+                            dns_servers=("192.168.30.10",),
+                            description="PC de usuarios",
+                        ),
+                    ),
+                ),
+            )
+        }
+    )
     empty = ObservedState()
-    assert len({state.fingerprint(), changed_ip.fingerprint(), changed_link.fingerprint()}) == 3
+    assert len(
+        {
+            state.fingerprint(),
+            changed_ip.fingerprint(),
+            changed_link.fingerprint(),
+            changed_gateway.fingerprint(),
+        }
+    ) == 4
     assert empty.fingerprint() != state.fingerprint()
 
 

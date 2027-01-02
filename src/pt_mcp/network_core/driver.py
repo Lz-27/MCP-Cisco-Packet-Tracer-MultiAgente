@@ -73,6 +73,9 @@ class ObservedPort(BaseModel):
     name: ObservedName
     ipv4: IPv4Interface | None = None
     admin_up: bool | None = None
+    gateway: IPv4Address | None = None
+    dns_servers: tuple[IPv4Address, ...] = ()
+    description: str | None = Field(default=None, max_length=500)
 
 
 class ObservedDevice(BaseModel):
@@ -120,6 +123,9 @@ class ObservedState(BaseModel):
                             "name": port.name,
                             "ipv4": str(port.ipv4) if port.ipv4 is not None else None,
                             "admin_up": port.admin_up,
+                            "gateway": str(port.gateway) if port.gateway is not None else None,
+                            "dns_servers": [str(server) for server in port.dns_servers],
+                            "description": port.description,
                         }
                         for port in sorted(device.ports, key=lambda item: item.name)
                     ],
