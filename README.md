@@ -21,4 +21,6 @@ uv run ruff check .
 uv run mypy
 ```
 
-Estado: Fase 1 (contratos). El servidor MCP aún no expone herramientas.
+Estado: Fase 1 (contratos) completada. La sonda de la Fase 0 sigue pendiente de ejecutarse en Packet
+Tracer y el servidor MCP aún no expone herramientas. Decisiones en
+[`docs/decisions/`](docs/decisions/).

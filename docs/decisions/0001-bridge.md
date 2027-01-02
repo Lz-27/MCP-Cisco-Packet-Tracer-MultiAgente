@@ -1,6 +1,8 @@
 # 0001 — Puente entre el servidor MCP y Packet Tracer
 
-- **Estado:** PROPUESTA. Falta la prueba en vivo (ver [Pendiente](#pendiente)); no se inicia la Fase 1 sin aprobación.
+- **Estado:** PROPUESTA. Falta la prueba en vivo (ver [Pendiente](#pendiente)). La Fase 1 (contratos) se
+  desarrolló el 2027-01-01 por instrucción del usuario, sin depender de datos en vivo; ver
+  [0002](0002-phase1-contracts.md).
 - **Fecha:** 2027-01-01
 
 ## A. Entorno detectado
@@ -101,4 +103,6 @@ comprueba qué procesos existen) ni la matriz de otros modelos.
 
 1. Ejecutar la sonda en PT y entregar `report.json`.
 2. Completar C (confirmar o cambiar el transporte) y D.
-3. Aprobación para la Fase 1.
+3. Aprobación para la Fase 1. El usuario pidió iniciar la fase siguiente el 2027-01-01; se asumió como
+   aprobación para los contratos (ver [0002](0002-phase1-contracts.md)). Los puntos 1 y 2 siguen
+   abiertos.
