@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Laboratorio segmentado MVP",
+    "security_profile": "standard",
+    "pt_version": "9.0.1"
+  },
+  "devices": [
+    {
+      "id": "r1",
+      "name": "R1",
+      "model": "2911",
+      "role": "router",
+      "position": {"x": 300, "y": 120}
+    },
+    {
+      "id": "sw1",
+      "name": "SW1",
+      "model": "2960-24TT",
+      "role": "switch",
+      "position": {"x": 300, "y": 280}
+    },
+    {
+      "id": "srv1",
+      "name": "SRV1",
+      "model": "Server-PT",
+      "role": "server",
+      "position": {"x": 480, "y": 420}
+    },
+    {
+      "id": "pc1",
+      "name": "PC1",
+      "model": "PC-PT",
+      "role": "pc",
+      "position": {"x": 90, "y": 420}
+    },
+    {
+      "id": "pc2",
+      "name": "PC2",
+      "model": "PC-PT",
+      "role": "pc",
+      "position": {"x": 190, "y": 420}
+    },
+    {
+      "id": "pc3",
+      "name": "PC3",
+      "model": "PC-PT",
+      "role": "pc",
+      "position": {"x": 290, "y": 420}
+    },
+    {
+      "id": "pc4",
+      "name": "PC4",
+      "model": "PC-PT",
+      "role": "pc",
+      "position": {"x": 390, "y": 420}
+    }
+  ],
+  "interfaces": [
+    {
+      "device": "r1",
+      "name": "GigabitEthernet0/0",
+      "mode": "routed"
+    },
+    {
+      "device": "r1",
+      "name": "GigabitEthernet0/0.10",
+      "mode": "subinterface",
+      "ipv4": "192.168.10.1/24",
+      "vlan": 10
+    },
+    {
+      "device": "r1",
+      "name": "GigabitEthernet0/0.20",
+      "mode": "subinterface",
+      "ipv4": "192.168.20.1/24",
+      "vlan": 20
+    },
+    {
+      "device": "r1",
+      "name": "GigabitEthernet0/0.30",
+      "mode": "subinterface",
+      "ipv4": "192.168.30.1/24",
+      "vlan": 30
+    },
+    {
+      "device": "r1",
+      "name": "GigabitEthernet0/0.99",
+      "mode": "subinterface",
+      "ipv4": "192.168.99.1/24",
+      "vlan": 99,
+      "native_vlan": 99
+    },
+    {
+      "device": "sw1",
+      "name": "GigabitEthernet0/1",
+      "mode": "trunk",
+      "allowed_vlans": [10, 20, 30, 99],
+      "native_vlan": 99
+    },
+    {
+      "device": "sw1",
+      "name": "Vlan99",
+      "mode": "routed",
+      "ipv4": "192.168.99.2/24"
+    },
+    {
+      "device": "sw1",
+      "name": "FastEthernet0/1",
+      "mode": "access",
+      "vlan": 10,
+      "description": "PC1 usuarios"
+    },
+    {
+      "device": "sw1",
+      "name": "FastEthernet0/2",
+      "mode": "access",
+      "vlan": 10,
+      "description": "PC2 usuarios"
+    },
+    {
+      "device": "sw1",
+      "name": "FastEthernet0/3",
+      "mode": "access",
+      "vlan": 10,
+      "description": "PC3 usuarios"
+    },
+    {
+      "device": "sw1",
+      "name": "FastEthernet0/4",
+      "mode": "access",
+      "vlan": 20,
+      "description": "PC4 invitados"
+    },
+    {
+      "device": "sw1",
+      "name": "FastEthernet0/5",
+      "mode": "access",
+      "vlan": 30,
+      "description": "SRV1 servidores"
+    }
+  ],
+  "links": [
+    {
+      "id": "l-r1-sw1",
+      "endpoint_a": {"device": "r1", "port": "GigabitEthernet0/0"},
+      "endpoint_b": {"device": "sw1", "port": "GigabitEthernet0/1"},
+      "cable": "straight_through"
+    },
+    {
+      "id": "l-pc1-sw1",
+      "endpoint_a": {"device": "pc1", "port": "FastEthernet0"},
+      "endpoint_b": {"device": "sw1", "port": "FastEthernet0/1"},
+      "cable": "straight_through"
+    },
+    {
+      "id": "l-pc2-sw1",
+      "endpoint_a": {"device": "pc2", "port": "FastEthernet0"},
+      "endpoint_b": {"device": "sw1", "port": "FastEthernet0/2"},
+      "cable": "straight_through"
+    },
+    {
+      "id": "l-pc3-sw1",
+      "endpoint_a": {"device": "pc3", "port": "FastEthernet0"},
+      "endpoint_b": {"device": "sw1", "port": "FastEthernet0/3"},
+      "cable": "straight_through"
+    },
+    {
+      "id": "l-pc4-sw1",
+      "endpoint_a": {"device": "pc4", "port": "FastEthernet0"},
+      "endpoint_b": {"device": "sw1", "port": "FastEthernet0/4"},
+      "cable": "straight_through"
+    },
+    {
+      "id": "l-srv1-sw1",
+      "endpoint_a": {"device": "srv1", "port": "FastEthernet0"},
+      "endpoint_b": {"device": "sw1", "port": "FastEthernet0/5"},
+      "cable": "straight_through"
+    }
+  ],
+  "vlans": [
+    {"vlan_id": 10, "name": "USUARIOS", "purpose": "Equipos de usuarios"},
+    {"vlan_id": 20, "name": "INVITADOS", "purpose": "Equipos invitados sin acceso interno"},
+    {"vlan_id": 30, "name": "SERVIDORES", "purpose": "Servidores DNS, HTTP y DHCP"},
+    {"vlan_id": 99, "name": "GESTION", "purpose": "Administración SSHv2 de los equipos de red"}
+  ],
+  "subnets": [
+    {
+      "id": "usuarios",
+      "vlan_id": 10,
+      "purpose": "Usuarios con direccionamiento dinámico",
+      "cidr": "192.168.10.0/24",
+      "gateway": "192.168.10.1",
+      "required_hosts": 50
+    },
+    {
+      "id": "invitados",
+      "vlan_id": 20,
+      "purpose": "Invitados con direccionamiento dinámico",
+      "cidr": "192.168.20.0/24",
+      "gateway": "192.168.20.1",
+      "required_hosts": 20
+    },
+    {
+      "id": "servidores",
+      "vlan_id": 30,
+      "purpose": "Servicios de red",
+      "cidr": "192.168.30.0/24",
+      "gateway": "192.168.30.1",
+      "required_hosts": 10
+    },
+    {
+      "id": "gestion",
+      "vlan_id": 99,
+      "purpose": "Administración de router y switch",
+      "cidr": "192.168.99.0/24",
+      "gateway": "192.168.99.1",
+      "required_hosts": 5
+    }
+  ],
+  "routing": [],
+  "acls": [
+    {
+      "name": "GUEST_ISOLATION",
+      "device": "r1",
+      "rules": [
+        {
+          "action": "deny",
+          "protocol": "ip",
+          "source": "192.168.20.0/24",
+          "destination": "192.168.10.0/24"
+        },
+        {
+          "action": "deny",
+          "protocol": "ip",
+          "source": "192.168.20.0/24",
+          "destination": "192.168.99.0/24"
+        },
+        {
+          "action": "permit",
+          "protocol": "ip",
+          "source": "any",
+          "destination": "any",
+          "justification": "Invitados solo pueden salir a la red externa simulada y al servidor de la VLAN 30"
+        }
+      ],
+      "attachments": [
+        {"interface": "GigabitEthernet0/0.20", "direction": "in"}
+      ]
+    }
+  ],
+  "services": {
+    "dhcp_pools": [
+      {
+        "id": "dhcp_usuarios",
+        "device": "r1",
+        "name": "USUARIOS",
+        "subnet_id": "usuarios",
+        "excluded": [{"start": "192.168.10.1", "end": "192.168.10.10"}]
+      },
+      {
+        "id": "dhcp_invitados",
+        "device": "r1",
+        "name": "INVITADOS",
+        "subnet_id": "invitados",
+        "excluded": [{"start": "192.168.20.1", "end": "192.168.20.10"}]
+      }
+    ],
+    "dns": [
+      {
+        "device": "srv1",
+        "enabled": true,
+        "records": [
+          {"name": "www.lab.local", "address": "192.168.30.10"},
+          {"name": "lab.local", "address": "192.168.30.10"}
+        ]
+      }
+    ],
+    "http": [
+      {"device": "srv1", "enabled": true}
+    ],
+    "ssh": [
+      {
+        "device": "r1",
+        "username": "netadmin",
+        "password_ref": "env:PT_SSH_PASSWORD",
+        "enable_secret_ref": "env:PT_ENABLE_SECRET",
+        "domain_name": "lab.local",
+        "rsa_bits": 1024,
+        "enabled": true
+      },
+      {
+        "device": "sw1",
+        "username": "netadmin",
+        "password_ref": "env:PT_SSH_PASSWORD",
+        "enable_secret_ref": "env:PT_ENABLE_SECRET",
+        "domain_name": "lab.local",
+        "rsa_bits": 1024,
+        "enabled": true
+      }
+    ]
+  },
+  "end_devices": [
+    {"device": "pc1", "mode": "dhcp"},
+    {"device": "pc2", "mode": "dhcp"},
+    {"device": "pc3", "mode": "dhcp"},
+    {"device": "pc4", "mode": "dhcp"},
+    {
+      "device": "srv1",
+      "mode": "static",
+      "ipv4": "192.168.30.10/24",
+      "gateway": "192.168.30.1",
+      "dns_servers": ["192.168.30.10"]
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "web_por_nombre_usuarios",
+      "description": "PC1 de usuarios abre la web del servidor por nombre",
+      "source": "pc1",
+      "destination": "srv1",
+      "protocol": "http",
+      "expected": "allow"
+    },
+    {
+      "id": "dns_usuarios",
+      "description": "PC1 resuelve el nombre del servidor",
+      "source": "pc1",
+      "destination": "srv1",
+      "protocol": "dns",
+      "expected": "allow"
+    },
+    {
+      "id": "invitado_no_ve_usuarios",
+      "description": "PC4 invitado no alcanza a PC1 en la VLAN 10",
+      "source": "pc4",
+      "destination": "pc1",
+      "protocol": "icmp",
+      "expected": "block"
+    },
+    {
+      "id": "invitado_no_ve_gestion",
+      "description": "PC4 invitado no alcanza la gestión de SW1 en la VLAN 99",
+      "source": "pc4",
+      "destination": "sw1",
+      "protocol": "icmp",
+      "expected": "block"
+    }
+  ]
+}
