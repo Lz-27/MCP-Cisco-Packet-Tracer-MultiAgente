@@ -9,11 +9,14 @@ build/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.hypothesis/
 .coverage
 htmlcov/
 
 # Secretos y estado local
 .env
+.env.*
+!.env.example
 *.pem
 *.key
 *.db
