@@ -384,6 +384,7 @@ def summarize_observed(observed: ObservedState) -> dict[str, object]:
             {
                 "name": device.name,
                 "model": device.model,
+                "hostname": device.hostname,
                 "ports": [
                     {
                         "name": port.name,

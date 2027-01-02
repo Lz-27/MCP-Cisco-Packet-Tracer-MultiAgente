@@ -83,6 +83,7 @@ class ObservedDevice(BaseModel):
 
     name: ObservedName
     model: ObservedName
+    hostname: ObservedName | None = None
     ports: tuple[ObservedPort, ...] = ()
 
 
@@ -118,6 +119,7 @@ class ObservedState(BaseModel):
                 {
                     "name": device.name,
                     "model": device.model,
+                    "hostname": device.hostname,
                     "ports": [
                         {
                             "name": port.name,

@@ -337,6 +337,19 @@ def test_observed_state_fingerprint_detects_drift() -> None:
             )
         }
     )
+    changed_hostname = state.model_copy(
+        update={
+            "devices": (
+                state.devices[0],
+                ObservedDevice(
+                    name="PC1",
+                    model="PC-PT",
+                    hostname="PC1-LAB",
+                    ports=state.devices[1].ports,
+                ),
+            )
+        }
+    )
     empty = ObservedState()
     assert len(
         {
@@ -344,8 +357,9 @@ def test_observed_state_fingerprint_detects_drift() -> None:
             changed_ip.fingerprint(),
             changed_link.fingerprint(),
             changed_gateway.fingerprint(),
+            changed_hostname.fingerprint(),
         }
-    ) == 4
+    ) == 5
     assert empty.fingerprint() != state.fingerprint()
 
 
