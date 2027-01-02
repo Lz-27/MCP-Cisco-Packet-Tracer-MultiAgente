@@ -13,6 +13,9 @@ dependencies = [
     "pydantic>=2.13,<3",
 ]
 
+[project.scripts]
+pt-mcp = "pt_mcp.cli:main"
+
 [dependency-groups]
 dev = [
     "hypothesis>=6",
