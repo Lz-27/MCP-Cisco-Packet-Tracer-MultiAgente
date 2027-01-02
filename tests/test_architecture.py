@@ -7,6 +7,8 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "pt_mcp"
 NETWORK_CORE = SRC / "network_core"
+MCP_SERVER = SRC / "mcp_server"
+PT_DRIVERS = SRC / "pt_drivers"
 
 FORBIDDEN_CORE_IMPORTS = {
     "socket",
@@ -52,6 +54,19 @@ def test_network_core_has_no_network_or_process_imports() -> None:
                 path.name,
                 module,
             )
+
+
+def test_mcp_server_does_not_import_pt_drivers() -> None:
+    for path in python_files(MCP_SERVER):
+        for module in imports_of(path):
+            assert not module.startswith("pt_mcp.pt_drivers"), (path.name, module)
+
+
+def test_pt_drivers_does_not_import_mcp_or_server() -> None:
+    for path in python_files(PT_DRIVERS):
+        for module in imports_of(path):
+            assert module != "mcp" and not module.startswith("mcp."), (path.name, module)
+            assert not module.startswith("pt_mcp.mcp_server"), (path.name, module)
 
 
 def test_no_dynamic_code_execution_in_src() -> None:
